@@ -8,9 +8,17 @@
 </head>
 <body>
 <header class="site-header">
-<h1>Hello, I’m <span id="student-name">Your Name</span></h1>
-<p class="tagline">Aspiring developer learning data-driven design.</p>
-<button id="cta-btn" class="btn-primary">Contact Me</button>
+<h1>Hello, I’m <span id="student-name">Paige Schuch</span></h1>
+<p class="tagline">Aspiring Business analyst learning data-driven design.</p>
+<a
+href="mailto:schuchpai192@gmail.com?subject=Portfolio%20Inquiry&body=
+Hello%20—%20I%20found%20your%20portfolio%20and%20would%20like
+%20to%20connect."
+id="cta-btn"
+class="btn-primary"
+>
+Contact Me
+</a>
 </header>
 <main>
 <section id="projects" class="section">
@@ -18,14 +26,38 @@
 <ul class="cards">
 <li class="card">
 <h3>Project One</h3>
-<p>Short description of what you built or learned.</p>
-<a href="#" class="view-project" data-project="Project
+<p> I learned how to collect, clean, analyze, and interpret data to uncover patterns.</p>
+<a href="Desktop/Screenshot 2025-05-02 at 11.32.13 AM.png" class="view-project" data-project="Project
 One">View</a>
 </li>
 <li class="card">
 <h3>Project Two</h3>
-<p>Short description of what you built or learned.</p>
-<a href="#" class="view-project" data-project="Project
+<p>to support decision-making, and communicate insights using tools like Excel, SQL, and visualization software.</p>
+<a href="Desktop/Screenshot 2025-05-02 at 11.32.13 AM.png"// Helper to send GA4 events safely
+function sendEvent(eventName, params = {}) {
+if (typeof gtag === 'function') {
+gtag('event', eventName, params);
+} else {
+console.log('[GA4 pending]', eventName, params);
+}
+}
+// CTA click event
+document.getElementById('cta-btn').addEventListener('cl
+ick', () => {
+sendEvent('cta_click', { location: 'header', label:
+'Contact Me' });
+alert('Thanks for reaching out!');
+});
+// Project view event
+document.querySelectorAll('.view-project').forEach(a =>
+{
+a.addEventListener('click', (e) => {
+e.preventDefault();
+const name = a.dataset.project;
+sendEvent('project_view', { project_name: name });
+alert(`Preview coming soon: ${name}`);
+});
+});" class="view-project" data-project="Project
 Two">View</a>
 </li>
 </ul>
@@ -37,8 +69,9 @@ design decisions.</p>
 </section>
 </main>
 <footer class="site-footer">
-<small>© <span id="year"></span> Your Name</small>
+<small>© <span id="year"></span> Paige Schuch</small>
 </footer>
 <script src="script.js"></script>
 </body>
 </html>
+<a
